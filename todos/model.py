@@ -37,3 +37,23 @@ class Item(BaseModel):
 class TodoNested(BaseModel):
     id: int
     item: Item
+
+# 응답 모델 GET todo 목록 조회 응답
+# 응답하는 바디 모양을 정하는 역할
+class TodoItems(BaseModel):
+    todos: list[TodoItem]       # TodoItem 의 리스트 id제외하고 item만 전달
+    
+    model_config = {
+            "json_schema_extra":{
+                "example":[
+                    {"todos":[{"item":"요청시 item 이름 작성"}, {"item": "에서 할일"}]}
+                ]
+            }
+        }
+
+class TodoSingleItem(BaseModel):
+    todo : Todo # TodoItem
+
+
+class Message(BaseModel):
+    message: str
